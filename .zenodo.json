@@ -1,0 +1,14 @@
+{
+  "title": "labelwise: hierarchical label-wise attention networks with faithfulness evaluation of label-wise explanations",
+  "description": "Open, tested PyTorch package and CLI for explainable multi-label text coding. Independent implementation of the hierarchical label-wise attention network (HLAN) and label-embedding initialisation of Dong, Suárez-Paniagua, Whiteley and Wu (J Biomed Inform 2021), with HA-GRU-style and HAN variants; four token-importance methods per label (attention, gradient x input, leave-one-out occlusion, random); ERASER comprehensiveness, sufficiency and AOPC with token deletion; plausibility against known evidence on synthetic dental notes; and a re-buildable public benchmark of PubMed dental abstracts labelled with 16 MeSH major topics (download script, not redistributed). Research and education use only; not a medical device.",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Boustani Hezarani, Hossein", "orcid": "0009-0007-8481-0498", "affiliation": "Decadentry"}
+  ],
+  "keywords": ["explainable AI", "automated clinical coding", "label-wise attention", "hierarchical attention network", "multi-label classification", "faithfulness", "ERASER", "MeSH", "dental informatics", "PyTorch"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.1016/j.jbi.2021.103728", "relation": "isDerivedFrom", "scheme": "doi", "resource_type": "publication-article"},
+    {"identifier": "10.18653/v1/2020.acl-main.408", "relation": "references", "scheme": "doi", "resource_type": "publication-conferencepaper"}
+  ]
+}

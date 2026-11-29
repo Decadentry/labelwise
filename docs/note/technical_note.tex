@@ -1,0 +1,150 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,hyperref,xcolor,amsmath}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\setlength{\parskip}{3pt}
+\newcommand{\swdoi}{assigned at release (see repository)}
+\title{\textbf{labelwise}: an open implementation of hierarchical label-wise attention networks\\
+with ERASER faithfulness tests for label-wise explanations\\[4pt]\large Technical note, version 1.0.0}
+\author{Hossein Boustani Hezarani\\\small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{29 November 2026}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+\noindent Automated coding of free text needs an explanation for each assigned code. Dong et al.\ proposed the
+hierarchical label-wise attention network (HLAN), in which every label has its own word- and sentence-level
+attention, together with label-embedding (LE) initialisation~\cite{Dong2021ExplainableAutomated}. We release
+\texttt{labelwise}, an independent, unit-tested PyTorch implementation of HLAN, an HA-GRU-style and a HAN
+variant and LE initialisation, and add tools to test the explanations: ERASER comprehensiveness and
+sufficiency~\cite{Deyoung2020EraserBenchmark}, two alternative explainers and a random reference, and
+synthetic dental notes with planted evidence. On a public proxy task (7,621 PubMed dental abstracts, 16 MeSH
+major topics, temporal split) HLAN reached micro-F1 0.905 (3 seeds; 0.913 with LE), not above HAN and
+HA-GRU (0.921, 0.920; one seed each, trained longer, so not a like-for-like comparison). Deleting the tokens ranked highest by HLAN's attention
+lowered the label probability by 0.748 on average (AOPC; random deletion 0.052). On synthetic notes, HLAN's
+attention located each label's evidence sentence with AUPRC 0.897, against 0.223 for HAN's shared attention;
+against hand-marked key phrases all methods scored lower (at most 0.40).
+Research and education use only; not a medical device.
+\end{abstract}
+
+\section{Background}
+Clinical coding turns health-record text into structured codes; deep-learning coders are accurate but their
+explanations are a recognised barrier to use~\cite{Dong2022AutomatedClinical}. Label-wise attention, introduced
+for ICD coding by CAML~\cite{Mullenbach2018ExplainablePrediction} and used at sentence level in
+HA-GRU~\cite{Baumel2017MultilabelClassification}, gives every code its own attention distribution. HLAN extends
+the hierarchical attention network (HAN)~\cite{Yang2016HierarchicalAttention} so that both word- and
+sentence-level attention are label-wise, and initialises the label-wise layers with label embeddings learned
+from code co-occurrence with skip-gram~\cite{Mikolov2013DistributedRepresentations}. As stated in the paper's abstract, HLAN achieved
+the best micro-AUC (91.9\%) and micro-F1 (64.1\%) on MIMIC-III top-50 codes, and LE raised a CNN-with-attention
+model to 52.5\% micro-F1 on the full code set; explanations were compared by inspecting highlighted words and
+sentences~\cite{Dong2021ExplainableAutomated}. Whether attention weights are faithful
+explanations is debated~\cite{Jain2019AttentionNot,Wiegreffe2019AttentionNot}; ERASER defines model-based
+faithfulness scores~\cite{Deyoung2020EraserBenchmark}, building on perturbation curves such as
+AOPC~\cite{Samek2016EvaluatingVisualization}. The authors' TensorFlow code is public
+(\url{https://github.com/acadTags/Explainable-Automated-Medical-Coding}); \texttt{labelwise} was written
+independently, runs on a CPU, and asks a question the original evaluation answered qualitatively: are
+the label-wise explanations faithful and label-specific?
+
+\section{Methods}
+\textbf{Models.} Words are embedded (dimension 100) and encoded per sentence by a bidirectional GRU
+($2\times64$). HLAN computes, for each label $l$, word attention $\alpha^{l}_{sw}\propto\exp(u_{sw}^\top c^{w}_{l})$
+with $u_{sw}=\tanh(Wh_{sw}+b)$, giving label-specific sentence vectors; a shared sentence-level BiGRU encodes each
+label's sentence sequence; label-wise sentence attention with context $c^{s}_{l}$ gives a document vector $d_l$,
+and $p_l=\sigma(w_l^\top d_l+b_l)$. The HA-GRU-style variant shares word attention; HAN shares both and uses one
+document vector. \textbf{LE} trains skip-gram with negative sampling on all ordered pairs of co-occurring labels
+in the training label sets; the label vectors (L2-normalised and rescaled to the initial norm) initialise
+$c^{w}_{l}$, $c^{s}_{l}$ and $w_l$. Training: Adam ($2\times10^{-3}$), batch 32, binary cross-entropy, up to 10
+epochs, early stopping on validation micro-F1 (patience 2), threshold 0.5. A TF-IDF (uni- and bigrams) one-vs-rest
+logistic regression is a non-neural reference. Differences from the original HLAN: PyTorch instead of
+TensorFlow, word embeddings trained from scratch (not word2vec pre-trained on MIMIC-III), sentences split at
+punctuation, our own skip-gram for LE, and smaller dimensions for CPU training. The 28 unit tests check
+attention normalisation and padding masks, LE initialisation, metric values on hand-computed examples, token
+deletion, faithfulness on a transparent bag-of-words model, the synthetic generator and the CLI.
+
+\textbf{Explanations and faithfulness.} For one document and label, token scores come from (i) attention,
+$\alpha^{l}_{sw}\beta^{l}_{s}$; (ii) gradient $\times$ input on the word embeddings~\cite{Shrikumar2017LearningImportant};
+(iii) leave-one-out occlusion (probability drop when the token is deleted); (iv) random scores. For the top
+$k\in\{1,5,10,20,50\}\%$ of tokens $r_k$, comprehensiveness is $p_l(x)-p_l(x\setminus r_k)$ and sufficiency
+$p_l(x)-p_l(r_k)$, with tokens deleted rather than masked; AOPC averages over the bins. Plausibility is the
+token-level AUPRC of the scores against known evidence, computed per document--label pair and averaged.
+
+\textbf{Data.} (1) PubMed: for 16 dental MeSH major topics and each year 2015--2024 the complete PMID set of
+English articles with abstracts was retrieved via NCBI E-utilities; 50 per label and year were sampled (seed 13)
+and every document received all labels whose sets contain it (7,621 documents, 1,112 with $\ge2$ labels). Split
+by year: train 2015--2021 ($n=5{,}164$), validation 2022 (775), test 2023--2024 (1,682). Inputs are cut to 16
+sentences of 40 words. The abstracts are not redistributed. (2) Synthetic notes: six labels (30\% prevalence
+each), 3--7 neutral sentences, one evidence sentence per positive label and negated mentions for 30\% of negative
+labels; 2,000/300/400 notes; smaller models (embedding 50, BiGRU $2\times32$).
+
+\section{Results}
+\begin{table}[h]\centering\small
+\caption{Coding performance on PubMed test years 2023--2024 ($n=1{,}682$); mean $\pm$ SD over seeds.}
+\begin{tabular}{lcccc}\toprule
+Model & Seeds & Micro-F1 & Macro-F1 & Micro-AUC\\\midrule
+TF-IDF + logistic regression & -- & 0.809 & 0.808 & 0.997\\
+HAN & 1 & 0.921 & 0.926 & 0.997\\
+HA-GRU style & 1 & 0.920 & 0.923 & 0.997\\
+HLAN & 3 & $0.905\pm0.002$ & $0.910\pm0.003$ & $0.992\pm0.001$\\
+HLAN + LE & 3 & $0.913\pm0.011$ & $0.919\pm0.009$ & $0.995\pm0.001$\\\bottomrule
+\end{tabular}\end{table}
+
+HLAN did not outperform HAN or HA-GRU on this mostly single-label task (85\% one label). All HLAN runs stopped at
+epoch 6, whereas HAN and HA-GRU reached the 10-epoch cap, so the comparison is confounded by training length.
+LE raised mean micro-F1 by 0.008 (per seed $+0.013$, $-0.006$, $+0.018$). The TF-IDF model ranks as well (AUC); its
+lower F1 at the fixed 0.5 threshold is likely a calibration effect (not tested).
+
+\begin{table}[h]\centering\small
+\caption{ERASER faithfulness on 60 test documents drawn at random (seed 7) from the test years (65 gold-positive
+document--label pairs, whether or not predicted); seed-0 model of each type; 95\% normal CIs over pairs.}
+\begin{tabular}{llcc}\toprule
+Model & Explainer & AOPC comprehensiveness $\uparrow$ & AOPC sufficiency $\downarrow$\\\midrule
+HLAN & attention & 0.748 (0.692--0.804) & $-0.018$ ($-0.034$ to $-0.001$)\\
+HLAN & gradient $\times$ input & 0.537 (0.457--0.617) & $-0.052$ ($-0.083$ to $-0.020$)\\
+HLAN & occlusion & 0.483 (0.401--0.565) & $-0.077$ ($-0.113$ to $-0.041$)\\
+HLAN & random & 0.052 (0.032--0.072) & 0.533 (0.461--0.604)\\
+HLAN + LE & attention & 0.785 (0.739--0.831) & $-0.020$ ($-0.042$ to 0.002)\\
+HA-GRU style & attention & 0.651 (0.586--0.716) & 0.017 ($-0.004$ to 0.038)\\
+HAN & attention & 0.571 (0.498--0.644) & 0.010 ($-0.004$ to 0.023)\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.92\linewidth]{../figures/faithfulness_bins_hlan.png}
+\caption{HLAN on PubMed test documents (legend: grad\_input = gradient $\times$ input): probability drop when the top-$k$\% tokens are deleted (left) or kept alone (right).}
+\end{figure}
+
+For HLAN, deleting the top-ranked tokens of its own attention lowered the label probability by 0.748 on average
+(mean starting probability 0.875), more than gradient $\times$ input or occlusion; keeping only these tokens kept
+the prediction. Negative sufficiency means the rationale alone gave a higher probability than the full text;
+the shortened inputs are unlike training documents, so this is a property of deletion, not evidence of a
+better input. Starting probabilities differed between models (HLAN+LE 0.928, HA-GRU 0.914, HAN 0.922), so
+between-model AOPC differences mix explainer quality with model differences. Leave-one-out occlusion scores single tokens and ranks
+redundant evidence (a term repeated several times) low, which may explain its lower comprehensiveness.
+
+On synthetic notes all three models were perfect classifiers (micro-F1 1.000), but their explanations differed (seed 0 each).
+Token AUPRC against the label's evidence sentence was 0.897 for HLAN attention (0.896 in notes with $\ge2$ labels),
+0.656 for HA-GRU attention and 0.223 for HAN attention (random 0.206); gradient $\times$ input and occlusion scored
+0.629--0.716 on HLAN and HA-GRU. HAN's attention is shared across labels by construction, so it cannot separate
+evidence for co-occurring labels.
+
+\section{Comparison with the source paper and limitations}
+This is a re-implementation on a different task, so absolute numbers are not comparable with the MIMIC-III
+results~\cite{Dong2021ExplainableAutomated}. Consistent with the paper, label-wise attention gave label-specific
+explanations, and these were also the most faithful by ERASER on real text; LE moved performance in the reported
+direction but not consistently across three seeds. Unlike the paper, HLAN was not more accurate than its simpler
+variants here. Limitations: PubMed abstracts and MeSH topics are a proxy for clinical notes and codes; publication
+years from PubMed's date search are ambiguous for 2,175 documents (assigned to the later year); fixed sampling per
+label-year balances labels; NLM introduced automated MeSH indexing in 2022, so test labels may be partly
+machine-assigned; few seeds; the confidence intervals ignore correlation of pairs within a document; synthetic
+evidence is template-based (models also use other words of the evidence sentence, so AUPRC against the marked key
+phrase was only 0.14--0.40); word embeddings were trained from scratch rather than pre-trained.
+
+\section{Availability}
+Code (MIT): \url{https://github.com/Decadentry/labelwise}, release v1.0.0; software DOI: \swdoi. Python $\ge3.10$, PyTorch; 28 unit
+tests, continuous integration on Python 3.10--3.12. All numbers come from \texttt{results/*.json}, produced by the
+scripts in \texttt{experiments/} on two CPU cores. The PubMed corpus is rebuilt with
+\texttt{scripts/download\_pubmed\_dental.py}. Research and education use only; not a medical device. The authors
+of the source paper were not involved and have not endorsed this software.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

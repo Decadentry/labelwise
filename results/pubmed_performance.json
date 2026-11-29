@@ -1,0 +1,1531 @@
+{
+  "data": {
+    "n": {
+      "train": 5164,
+      "val": 775,
+      "test": 1682
+    },
+    "years": {
+      "train": "2015-2021",
+      "val": "2022",
+      "test": "2023-2024"
+    },
+    "labels": [
+      "periodontitis",
+      "gingivitis",
+      "dental_caries",
+      "dental_implants",
+      "peri_implantitis",
+      "malocclusion",
+      "orthodontic_appliances",
+      "mouth_neoplasms",
+      "oral_lichen_planus",
+      "tmj_disorders",
+      "root_canal_therapy",
+      "pulpitis",
+      "third_molar",
+      "dentin_sensitivity",
+      "tooth_erosion",
+      "cleft_palate"
+    ],
+    "prevalence_test": {
+      "periodontitis": 160,
+      "gingivitis": 112,
+      "dental_caries": 145,
+      "dental_implants": 180,
+      "peri_implantitis": 117,
+      "malocclusion": 134,
+      "orthodontic_appliances": 119,
+      "mouth_neoplasms": 132,
+      "oral_lichen_planus": 111,
+      "tmj_disorders": 115,
+      "root_canal_therapy": 112,
+      "pulpitis": 108,
+      "third_molar": 102,
+      "dentin_sensitivity": 95,
+      "tooth_erosion": 100,
+      "cleft_palate": 116
+    },
+    "vocab_size": 18015,
+    "max_sents": 16,
+    "max_words": 40
+  },
+  "runs": {
+    "tfidf_logreg": {
+      "test": {
+        "n_docs": 1682,
+        "micro_f1": 0.8085358624777712,
+        "threshold": 0.5,
+        "macro_f1": 0.8076296884322463,
+        "micro_auc": 0.9968988290855583,
+        "macro_auc": 0.996426202669111,
+        "n_labels_macro_auc": 16,
+        "p_at_1": 0.9631391200951248,
+        "p_at_3": 0.3850574712643678
+      },
+      "seconds": 6.7
+    },
+    "hlan_s0": {
+      "model": "hlan",
+      "label_embedding_init": false,
+      "seed": 0,
+      "test": {
+        "n_docs": 1682,
+        "micro_f1": 0.9035175879396985,
+        "threshold": 0.5,
+        "macro_f1": 0.9073806691142521,
+        "micro_auc": 0.9921630468089886,
+        "macro_auc": 0.9908595097029826,
+        "n_labels_macro_auc": 16,
+        "p_at_1": 0.9548156956004756,
+        "p_at_3": 0.38228299643281805
+      },
+      "test_per_label": [
+        {
+          "label": "periodontitis",
+          "support": 160,
+          "f1": 0.9014925373134328,
+          "auc": 0.9958442838370565
+        },
+        {
+          "label": "gingivitis",
+          "support": 112,
+          "f1": 0.9210526315789473,
+          "auc": 0.9868403093721564
+        },
+        {
+          "label": "dental_caries",
+          "support": 145,
+          "f1": 0.8344370860927153,
+          "auc": 0.9690305790500976
+        },
+        {
+          "label": "dental_implants",
+          "support": 180,
+          "f1": 0.8817204301075269,
+          "auc": 0.978136558662524
+        },
+        {
+          "label": "peri_implantitis",
+          "support": 117,
+          "f1": 0.9344978165938864,
+          "auc": 0.9986018950875181
+        },
+        {
+          "label": "malocclusion",
+          "support": 134,
+          "f1": 0.8396946564885496,
+          "auc": 0.9819940992710864
+        },
+        {
+          "label": "orthodontic_appliances",
+          "support": 119,
+          "f1": 0.759825327510917,
+          "auc": 0.9812953972375899
+        },
+        {
+          "label": "mouth_neoplasms",
+          "support": 132,
+          "f1": 0.9185185185185185,
+          "auc": 0.9941446725317693
+        },
+        {
+          "label": "oral_lichen_planus",
+          "support": 111,
+          "f1": 0.9724770642201835,
+          "auc": 0.9998394320482162
+        },
+        {
+          "label": "tmj_disorders",
+          "support": 115,
+          "f1": 0.9495798319327731,
+          "auc": 0.9988457589966981
+        },
+        {
+          "label": "root_canal_therapy",
+          "support": 112,
+          "f1": 0.8595744680851064,
+          "auc": 0.9817504549590537
+        },
+        {
+          "label": "pulpitis",
+          "support": 108,
+          "f1": 0.9432314410480349,
+          "auc": 0.9994529154313144
+        },
+        {
+          "label": "third_molar",
+          "support": 102,
+          "f1": 0.966183574879227,
+          "auc": 0.9995656490444279
+        },
+        {
+          "label": "dentin_sensitivity",
+          "support": 95,
+          "f1": 0.9479166666666666,
+          "auc": 0.9994229429907472
+        },
+        {
+          "label": "tooth_erosion",
+          "support": 100,
+          "f1": 0.927536231884058,
+          "auc": 0.9988685208596713
+        },
+        {
+          "label": "cleft_palate",
+          "support": 116,
+          "f1": 0.960352422907489,
+          "auc": 0.9901186858677942
+        }
+      ],
+      "history": {
+        "config": {
+          "model": "hlan",
+          "label_embedding_init": false,
+          "emb_dim": 100,
+          "hidden": 64,
+          "dropout": 0.3,
+          "lr": 0.002,
+          "batch_size": 32,
+          "max_epochs": 10,
+          "patience": 2,
+          "seed": 0,
+          "threads": 2
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "train_loss": 0.2434457808409801,
+            "micro_f1": 0.5938864628820961,
+            "micro_auc": 0.91937292263019
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.09214407622260146,
+            "micro_f1": 0.8471818710052296,
+            "micro_auc": 0.9820456007711003
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.06194451820079344,
+            "micro_f1": 0.8774703557312253,
+            "micro_auc": 0.9866395713304149
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.05210227263322364,
+            "micro_f1": 0.8949115044247787,
+            "micro_auc": 0.9906311319586578
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.045470532454048175,
+            "micro_f1": 0.8816234498308907,
+            "micro_auc": 0.990100199330386
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.03977014463738265,
+            "micro_f1": 0.8922558922558923,
+            "micro_auc": 0.9912012994107492
+          }
+        ],
+        "best_val_micro_f1": 0.8949115044247787,
+        "best_val_micro_auc": 0.9906311319586578,
+        "seconds": 502.5
+      }
+    },
+    "hlan_s1": {
+      "model": "hlan",
+      "label_embedding_init": false,
+      "seed": 1,
+      "test": {
+        "n_docs": 1682,
+        "micro_f1": 0.9071285140562249,
+        "threshold": 0.5,
+        "macro_f1": 0.9123128707704558,
+        "micro_auc": 0.9907552777601082,
+        "macro_auc": 0.9911846020339061,
+        "n_labels_macro_auc": 16,
+        "p_at_1": 0.9524375743162902,
+        "p_at_3": 0.3810939357907253
+      },
+      "test_per_label": [
+        {
+          "label": "periodontitis",
+          "support": 160,
+          "f1": 0.8813559322033898,
+          "auc": 0.996809296977661
+        },
+        {
+          "label": "gingivitis",
+          "support": 112,
+          "f1": 0.944954128440367,
+          "auc": 0.986624203821656
+        },
+        {
+          "label": "dental_caries",
+          "support": 145,
+          "f1": 0.865979381443299,
+          "auc": 0.9719202207614474
+        },
+        {
+          "label": "dental_implants",
+          "support": 180,
+          "f1": 0.8716577540106952,
+          "auc": 0.9851309365290724
+        },
+        {
+          "label": "peri_implantitis",
+          "support": 117,
+          "f1": 0.926829268292683,
+          "auc": 0.9977663089484177
+        },
+        {
+          "label": "malocclusion",
+          "support": 134,
+          "f1": 0.8259109311740891,
+          "auc": 0.9817916232789541
+        },
+        {
+          "label": "orthodontic_appliances",
+          "support": 119,
+          "f1": 0.8273092369477911,
+          "auc": 0.9799674188293359
+        },
+        {
+          "label": "mouth_neoplasms",
+          "support": 132,
+          "f1": 0.9076923076923077,
+          "auc": 0.9921016617790811
+        },
+        {
+          "label": "oral_lichen_planus",
+          "support": 111,
+          "f1": 1.0,
+          "auc": 1.0
+        },
+        {
+          "label": "tmj_disorders",
+          "support": 115,
+          "f1": 0.957983193277311,
+          "auc": 0.9986293388085792
+        },
+        {
+          "label": "root_canal_therapy",
+          "support": 112,
+          "f1": 0.8429752066115702,
+          "auc": 0.9887170154686078
+        },
+        {
+          "label": "pulpitis",
+          "support": 108,
+          "f1": 0.9680365296803652,
+          "auc": 0.9974939997176338
+        },
+        {
+          "label": "third_molar",
+          "support": 102,
+          "f1": 0.9615384615384616,
+          "auc": 0.9995656490444279
+        },
+        {
+          "label": "dentin_sensitivity",
+          "support": 95,
+          "f1": 0.946236559139785,
+          "auc": 0.9993433489205055
+        },
+        {
+          "label": "tooth_erosion",
+          "support": 100,
+          "f1": 0.9178743961352657,
+          "auc": 0.9982806573957016
+        },
+        {
+          "label": "cleft_palate",
+          "support": 116,
+          "f1": 0.9506726457399103,
+          "auc": 0.9848119522614172
+        }
+      ],
+      "history": {
+        "config": {
+          "model": "hlan",
+          "label_embedding_init": false,
+          "emb_dim": 100,
+          "hidden": 64,
+          "dropout": 0.3,
+          "lr": 0.002,
+          "batch_size": 32,
+          "max_epochs": 10,
+          "patience": 2,
+          "seed": 1,
+          "threads": 2
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "train_loss": 0.2425061245697769,
+            "micro_f1": 0.6590584878744651,
+            "micro_auc": 0.9436703497871948
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.08744460311418906,
+            "micro_f1": 0.8634005763688761,
+            "micro_auc": 0.9798219379963533
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.060635329920316644,
+            "micro_f1": 0.8806818181818182,
+            "micro_auc": 0.9844287278545397
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.05037091057213769,
+            "micro_f1": 0.8953880764904387,
+            "micro_auc": 0.9869283940186316
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.044640825094696995,
+            "micro_f1": 0.8895089285714286,
+            "micro_auc": 0.9884927369445881
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.03848568380952436,
+            "micro_f1": 0.8946188340807175,
+            "micro_auc": 0.9876611334882331
+          }
+        ],
+        "best_val_micro_f1": 0.8953880764904387,
+        "best_val_micro_auc": 0.9869283940186316,
+        "seconds": 906.4
+      }
+    },
+    "hlan_s2": {
+      "model": "hlan",
+      "label_embedding_init": false,
+      "seed": 2,
+      "test": {
+        "n_docs": 1682,
+        "micro_f1": 0.904822014642767,
+        "threshold": 0.5,
+        "macro_f1": 0.9090772336717895,
+        "micro_auc": 0.9919637014640136,
+        "macro_auc": 0.9910810385379334,
+        "n_labels_macro_auc": 16,
+        "p_at_1": 0.9494649227110583,
+        "p_at_3": 0.38208481965913593
+      },
+      "test_per_label": [
+        {
+          "label": "periodontitis",
+          "support": 160,
+          "f1": 0.9030303030303031,
+          "auc": 0.9966368265440211
+        },
+        {
+          "label": "gingivitis",
+          "support": 112,
+          "f1": 0.9369369369369369,
+          "auc": 0.997628525932666
+        },
+        {
+          "label": "dental_caries",
+          "support": 145,
+          "f1": 0.835820895522388,
+          "auc": 0.9705875754380454
+        },
+        {
+          "label": "dental_implants",
+          "support": 180,
+          "f1": 0.8797814207650273,
+          "auc": 0.98518271933718
+        },
+        {
+          "label": "peri_implantitis",
+          "support": 117,
+          "f1": 0.935064935064935,
+          "auc": 0.9941672810682396
+        },
+        {
+          "label": "malocclusion",
+          "support": 134,
+          "f1": 0.8416988416988417,
+          "auc": 0.9816518184272436
+        },
+        {
+          "label": "orthodontic_appliances",
+          "support": 119,
+          "f1": 0.8416988416988417,
+          "auc": 0.993214944327059
+        },
+        {
+          "label": "mouth_neoplasms",
+          "support": 132,
+          "f1": 0.9144981412639405,
+          "auc": 0.9919452590420332
+        },
+        {
+          "label": "oral_lichen_planus",
+          "support": 111,
+          "f1": 0.967741935483871,
+          "auc": 0.9932962880130288
+        },
+        {
+          "label": "tmj_disorders",
+          "support": 115,
+          "f1": 0.95,
+          "auc": 0.9966593601731362
+        },
+        {
+          "label": "root_canal_therapy",
+          "support": 112,
+          "f1": 0.8192771084337349,
+          "auc": 0.9737431756141947
+        },
+        {
+          "label": "pulpitis",
+          "support": 108,
+          "f1": 0.9285714285714286,
+          "auc": 0.9991176055343781
+        },
+        {
+          "label": "third_molar",
+          "support": 102,
+          "f1": 0.9611650485436893,
+          "auc": 0.9995408289898238
+        },
+        {
+          "label": "dentin_sensitivity",
+          "support": 95,
+          "f1": 0.9473684210526315,
+          "auc": 0.9997015222365934
+        },
+        {
+          "label": "tooth_erosion",
+          "support": 100,
+          "f1": 0.926829268292683,
+          "auc": 0.9976548672566372
+        },
+        {
+          "label": "cleft_palate",
+          "support": 116,
+          "f1": 0.9557522123893806,
+          "auc": 0.986568018672656
+        }
+      ],
+      "history": {
+        "config": {
+          "model": "hlan",
+          "label_embedding_init": false,
+          "emb_dim": 100,
+          "hidden": 64,
+          "dropout": 0.3,
+          "lr": 0.002,
+          "batch_size": 32,
+          "max_epochs": 10,
+          "patience": 2,
+          "seed": 2,
+          "threads": 2
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "train_loss": 0.24552762960274951,
+            "micro_f1": 0.6536796536796536,
+            "micro_auc": 0.9160200447218722
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.10384598231530301,
+            "micro_f1": 0.8480364257256687,
+            "micro_auc": 0.9785779804262901
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.06350117203462825,
+            "micro_f1": 0.8794084186575654,
+            "micro_auc": 0.9869787000551132
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.05224835003079092,
+            "micro_f1": 0.8949152542372881,
+            "micro_auc": 0.9908572663330736
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.044265857348716325,
+            "micro_f1": 0.89259877573734,
+            "micro_auc": 0.9898632365330594
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.03904067932777424,
+            "micro_f1": 0.8906515580736544,
+            "micro_auc": 0.9923850451224752
+          }
+        ],
+        "best_val_micro_f1": 0.8949152542372881,
+        "best_val_micro_auc": 0.9908572663330736,
+        "seconds": 1978.6
+      }
+    },
+    "hlan_le_s0": {
+      "model": "hlan",
+      "label_embedding_init": true,
+      "seed": 0,
+      "test": {
+        "n_docs": 1682,
+        "micro_f1": 0.9162929745889388,
+        "threshold": 0.5,
+        "macro_f1": 0.9208952789750277,
+        "micro_auc": 0.9943357473358745,
+        "macro_auc": 0.9949201371050884,
+        "n_labels_macro_auc": 16,
+        "p_at_1": 0.9589774078478003,
+        "p_at_3": 0.3816884661117717
+      },
+      "test_per_label": [
+        {
+          "label": "periodontitis",
+          "support": 160,
+          "f1": 0.8985507246376812,
+          "auc": 0.9964807818659659
+        },
+        {
+          "label": "gingivitis",
+          "support": 112,
+          "f1": 0.935064935064935,
+          "auc": 0.9979185623293904
+        },
+        {
+          "label": "dental_caries",
+          "support": 145,
+          "f1": 0.8518518518518519,
+          "auc": 0.9801180086599511
+        },
+        {
+          "label": "dental_implants",
+          "support": 180,
+          "f1": 0.8854166666666666,
+          "auc": 0.9886188785323272
+        },
+        {
+          "label": "peri_implantitis",
+          "support": 117,
+          "f1": 0.9304347826086956,
+          "auc": 0.9985800496982605
+        },
+        {
+          "label": "malocclusion",
+          "support": 134,
+          "f1": 0.8776978417266187,
+          "auc": 0.9932941879748545
+        },
+        {
+          "label": "orthodontic_appliances",
+          "support": 119,
+          "f1": 0.8458498023715415,
+          "auc": 0.9888062710688883
+        },
+        {
+          "label": "mouth_neoplasms",
+          "support": 132,
+          "f1": 0.9207547169811321,
+          "auc": 0.9925708699902249
+        },
+        {
+          "label": "oral_lichen_planus",
+          "support": 111,
+          "f1": 1.0,
+          "auc": 1.0
+        },
+        {
+          "label": "tmj_disorders",
+          "support": 115,
+          "f1": 0.9572649572649573,
+          "auc": 0.9981354568408202
+        },
+        {
+          "label": "root_canal_therapy",
+          "support": 112,
+          "f1": 0.853448275862069,
+          "auc": 0.9921860782529572
+        },
+        {
+          "label": "pulpitis",
+          "support": 108,
+          "f1": 0.9469026548672567,
+          "auc": 0.9991940797213986
+        },
+        {
+          "label": "third_molar",
+          "support": 102,
+          "f1": 0.9622641509433962,
+          "auc": 0.9994787788533135
+        },
+        {
+          "label": "dentin_sensitivity",
+          "support": 95,
+          "f1": 0.9735449735449735,
+          "auc": 0.9994229429907473
+        },
+        {
+          "label": "tooth_erosion",
+          "support": 100,
+          "f1": 0.9345794392523364,
+          "auc": 0.9997029077117573
+        },
+        {
+          "label": "cleft_palate",
+          "support": 116,
+          "f1": 0.9606986899563319,
+          "auc": 0.994214339190558
+        }
+      ],
+      "history": {
+        "config": {
+          "model": "hlan",
+          "label_embedding_init": true,
+          "emb_dim": 100,
+          "hidden": 64,
+          "dropout": 0.3,
+          "lr": 0.002,
+          "batch_size": 32,
+          "max_epochs": 10,
+          "patience": 2,
+          "seed": 0,
+          "threads": 2
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "train_loss": 0.23904206527008925,
+            "micro_f1": 0.7116402116402116,
+            "micro_auc": 0.9500824271205865
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.08138351938250821,
+            "micro_f1": 0.8610016882386043,
+            "micro_auc": 0.9795369028282579
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.05940582326777123,
+            "micro_f1": 0.8799546998867497,
+            "micro_auc": 0.987367260773188
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.04968498851800962,
+            "micro_f1": 0.8885154061624649,
+            "micro_auc": 0.9869552951230822
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.042990755174369615,
+            "micro_f1": 0.8914988814317674,
+            "micro_auc": 0.9898203113050191
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.036526591751484976,
+            "micro_f1": 0.8977583378895572,
+            "micro_auc": 0.99208932720532
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.03183173591892886,
+            "micro_f1": 0.9029768467475193,
+            "micro_auc": 0.9908794573163476
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.02766314136783436,
+            "micro_f1": 0.9016120066703724,
+            "micro_auc": 0.9915004649423736
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.02468834782205378,
+            "micro_f1": 0.9009793253536452,
+            "micro_auc": 0.9942443290383827
+          }
+        ],
+        "best_val_micro_f1": 0.9029768467475193,
+        "best_val_micro_auc": 0.9908794573163476,
+        "seconds": 387.7
+      }
+    },
+    "hlan_le_s1": {
+      "model": "hlan",
+      "label_embedding_init": true,
+      "seed": 1,
+      "test": {
+        "n_docs": 1682,
+        "micro_f1": 0.9011425732737208,
+        "threshold": 0.5,
+        "macro_f1": 0.9088179622620738,
+        "micro_auc": 0.9932485579390491,
+        "macro_auc": 0.9923466687242036,
+        "n_labels_macro_auc": 16,
+        "p_at_1": 0.9524375743162902,
+        "p_at_3": 0.38287752675386444
+      },
+      "test_per_label": [
+        {
+          "label": "periodontitis",
+          "support": 160,
+          "f1": 0.8351063829787234,
+          "auc": 0.9966902102496714
+        },
+        {
+          "label": "gingivitis",
+          "support": 112,
+          "f1": 0.9553571428571429,
+          "auc": 0.9886487716105551
+        },
+        {
+          "label": "dental_caries",
+          "support": 145,
+          "f1": 0.8714285714285714,
+          "auc": 0.9869741771924707
+        },
+        {
+          "label": "dental_implants",
+          "support": 180,
+          "f1": 0.8712328767123287,
+          "auc": 0.984505844059772
+        },
+        {
+          "label": "peri_implantitis",
+          "support": 117,
+          "f1": 0.940677966101695,
+          "auc": 0.9984271319734578
+        },
+        {
+          "label": "malocclusion",
+          "support": 134,
+          "f1": 0.8297872340425532,
+          "auc": 0.9885938524432103
+        },
+        {
+          "label": "orthodontic_appliances",
+          "support": 119,
+          "f1": 0.7607843137254902,
+          "auc": 0.9702575847997549
+        },
+        {
+          "label": "mouth_neoplasms",
+          "support": 132,
+          "f1": 0.9014084507042254,
+          "auc": 0.9974633431085044
+        },
+        {
+          "label": "oral_lichen_planus",
+          "support": 111,
+          "f1": 0.9910714285714286,
+          "auc": 0.999959858012054
+        },
+        {
+          "label": "tmj_disorders",
+          "support": 115,
+          "f1": 0.9568965517241379,
+          "auc": 0.9993063455509004
+        },
+        {
+          "label": "root_canal_therapy",
+          "support": 112,
+          "f1": 0.8495575221238938,
+          "auc": 0.9886203366696996
+        },
+        {
+          "label": "pulpitis",
+          "support": 108,
+          "f1": 0.958904109589041,
+          "auc": 0.9994882112099392
+        },
+        {
+          "label": "third_molar",
+          "support": 102,
+          "f1": 0.9655172413793104,
+          "auc": 0.9995532390171258
+        },
+        {
+          "label": "dentin_sensitivity",
+          "support": 95,
+          "f1": 0.9430051813471503,
+          "auc": 0.9996749908798461
+        },
+        {
+          "label": "tooth_erosion",
+          "support": 100,
+          "f1": 0.95,
+          "auc": 0.991378002528445
+        },
+        {
+          "label": "cleft_palate",
+          "support": 116,
+          "f1": 0.960352422907489,
+          "auc": 0.9880048002818514
+        }
+      ],
+      "history": {
+        "config": {
+          "model": "hlan",
+          "label_embedding_init": true,
+          "emb_dim": 100,
+          "hidden": 64,
+          "dropout": 0.3,
+          "lr": 0.002,
+          "batch_size": 32,
+          "max_epochs": 10,
+          "patience": 2,
+          "seed": 1,
+          "threads": 2
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "train_loss": 0.24120973027509648,
+            "micro_f1": 0.6068759342301944,
+            "micro_auc": 0.9274112542761344
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.08513909862264933,
+            "micro_f1": 0.8623435722411832,
+            "micro_auc": 0.9800659902544193
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.059853576357446835,
+            "micro_f1": 0.8732071141709696,
+            "micro_auc": 0.9866373376647025
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.05108556214872947,
+            "micro_f1": 0.894065446478092,
+            "micro_auc": 0.9896049082376135
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.04448499539643411,
+            "micro_f1": 0.8779661016949153,
+            "micro_auc": 0.9890780544771643
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.03828750822280471,
+            "micro_f1": 0.8960967564595932,
+            "micro_auc": 0.9894967211244079
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.032297068172351596,
+            "micro_f1": 0.8943270300333704,
+            "micro_auc": 0.9906554109337937
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.028430891804697208,
+            "micro_f1": 0.896008993816751,
+            "micro_auc": 0.9906730860276926
+          }
+        ],
+        "best_val_micro_f1": 0.8960967564595932,
+        "best_val_micro_auc": 0.9894967211244079,
+        "seconds": 349.1
+      }
+    },
+    "hlan_le_s2": {
+      "model": "hlan",
+      "label_embedding_init": true,
+      "seed": 2,
+      "test": {
+        "n_docs": 1682,
+        "micro_f1": 0.9224551654458196,
+        "threshold": 0.5,
+        "macro_f1": 0.9264687647639748,
+        "micro_auc": 0.9962106271453671,
+        "macro_auc": 0.9958274013248457,
+        "n_labels_macro_auc": 16,
+        "p_at_1": 0.9607609988109393,
+        "p_at_3": 0.3850574712643678
+      },
+      "test_per_label": [
+        {
+          "label": "periodontitis",
+          "support": 160,
+          "f1": 0.8923076923076924,
+          "auc": 0.994595926412615
+        },
+        {
+          "label": "gingivitis",
+          "support": 112,
+          "f1": 0.9519650655021834,
+          "auc": 0.9938523657870791
+        },
+        {
+          "label": "dental_caries",
+          "support": 145,
+          "f1": 0.9121621621621622,
+          "auc": 0.9898413837973661
+        },
+        {
+          "label": "dental_implants",
+          "support": 180,
+          "f1": 0.8895027624309392,
+          "auc": 0.9841396656310104
+        },
+        {
+          "label": "peri_implantitis",
+          "support": 117,
+          "f1": 0.9451476793248945,
+          "auc": 0.9966904235274843
+        },
+        {
+          "label": "malocclusion",
+          "support": 134,
+          "f1": 0.875,
+          "auc": 0.992050406880327
+        },
+        {
+          "label": "orthodontic_appliances",
+          "support": 119,
+          "f1": 0.8536585365853658,
+          "auc": 0.9943278655032071
+        },
+        {
+          "label": "mouth_neoplasms",
+          "support": 132,
+          "f1": 0.9363295880149812,
+          "auc": 0.9981378299120234
+        },
+        {
+          "label": "oral_lichen_planus",
+          "support": 111,
+          "f1": 0.990909090909091,
+          "auc": 1.0
+        },
+        {
+          "label": "tmj_disorders",
+          "support": 115,
+          "f1": 0.9658119658119658,
+          "auc": 0.9998113259898449
+        },
+        {
+          "label": "root_canal_therapy",
+          "support": 112,
+          "f1": 0.8381742738589212,
+          "auc": 0.9946428571428572
+        },
+        {
+          "label": "pulpitis",
+          "support": 108,
+          "f1": 0.9369369369369369,
+          "auc": 0.9992705539084191
+        },
+        {
+          "label": "third_molar",
+          "support": 102,
+          "f1": 0.970873786407767,
+          "auc": 0.9994725738396625
+        },
+        {
+          "label": "dentin_sensitivity",
+          "support": 95,
+          "f1": 0.96875,
+          "auc": 0.9997015222365934
+        },
+        {
+          "label": "tooth_erosion",
+          "support": 100,
+          "f1": 0.9435897435897436,
+          "auc": 0.9994121365360303
+        },
+        {
+          "label": "cleft_palate",
+          "support": 116,
+          "f1": 0.9523809523809523,
+          "auc": 0.997291584093011
+        }
+      ],
+      "history": {
+        "config": {
+          "model": "hlan",
+          "label_embedding_init": true,
+          "emb_dim": 100,
+          "hidden": 64,
+          "dropout": 0.3,
+          "lr": 0.002,
+          "batch_size": 32,
+          "max_epochs": 10,
+          "patience": 2,
+          "seed": 2,
+          "threads": 2
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "train_loss": 0.23737874987234356,
+            "micro_f1": 0.7295029051000645,
+            "micro_auc": 0.9524487531532319
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.08143476733546863,
+            "micro_f1": 0.8530588907947398,
+            "micro_auc": 0.9851315556267739
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.06007455917555726,
+            "micro_f1": 0.8888888888888888,
+            "micro_auc": 0.9885637286678854
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.04809826828891413,
+            "micro_f1": 0.8929561841375485,
+            "micro_auc": 0.9908325017784348
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.04010602327873086,
+            "micro_f1": 0.8946784922394678,
+            "micro_auc": 0.9912909373869511
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.03455082409943747,
+            "micro_f1": 0.9011111111111111,
+            "micro_auc": 0.9932457833489933
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.03040544179684427,
+            "micro_f1": 0.9063876651982379,
+            "micro_auc": 0.9929952728835411
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.02697934872253656,
+            "micro_f1": 0.90311986863711,
+            "micro_auc": 0.9935322752555968
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.024252970654612637,
+            "micro_f1": 0.9130678631519911,
+            "micro_auc": 0.9929274374270113
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.022164723083469222,
+            "micro_f1": 0.9049773755656109,
+            "micro_auc": 0.9934751711060773
+          }
+        ],
+        "best_val_micro_f1": 0.9130678631519911,
+        "best_val_micro_auc": 0.9929274374270113,
+        "seconds": 424.4
+      }
+    },
+    "hagru_s0": {
+      "model": "hagru",
+      "label_embedding_init": false,
+      "seed": 0,
+      "test": {
+        "n_docs": 1682,
+        "micro_f1": 0.9196519959058342,
+        "threshold": 0.5,
+        "macro_f1": 0.922688207353217,
+        "micro_auc": 0.9965572813322785,
+        "macro_auc": 0.9961148936751462,
+        "n_labels_macro_auc": 16,
+        "p_at_1": 0.9595719381688466,
+        "p_at_3": 0.38228299643281805
+      },
+      "test_per_label": [
+        {
+          "label": "periodontitis",
+          "support": 160,
+          "f1": 0.9253731343283582,
+          "auc": 0.9968010840998687
+        },
+        {
+          "label": "gingivitis",
+          "support": 112,
+          "f1": 0.9642857142857143,
+          "auc": 0.9994256141947225
+        },
+        {
+          "label": "dental_caries",
+          "support": 145,
+          "f1": 0.8692579505300353,
+          "auc": 0.9929374284880983
+        },
+        {
+          "label": "dental_implants",
+          "support": 180,
+          "f1": 0.888283378746594,
+          "auc": 0.9860075454948958
+        },
+        {
+          "label": "peri_implantitis",
+          "support": 117,
+          "f1": 0.9367088607594937,
+          "auc": 0.9988039649381503
+        },
+        {
+          "label": "malocclusion",
+          "support": 134,
+          "f1": 0.8409090909090909,
+          "auc": 0.9878176944733695
+        },
+        {
+          "label": "orthodontic_appliances",
+          "support": 119,
+          "f1": 0.8055555555555556,
+          "auc": 0.9916342736710807
+        },
+        {
+          "label": "mouth_neoplasms",
+          "support": 132,
+          "f1": 0.9283018867924528,
+          "auc": 0.9972287390029325
+        },
+        {
+          "label": "oral_lichen_planus",
+          "support": 111,
+          "f1": 0.990990990990991,
+          "auc": 0.9999655925817605
+        },
+        {
+          "label": "tmj_disorders",
+          "support": 115,
+          "f1": 0.9696969696969697,
+          "auc": 0.9998057767542521
+        },
+        {
+          "label": "root_canal_therapy",
+          "support": 112,
+          "f1": 0.8387096774193549,
+          "auc": 0.9946428571428572
+        },
+        {
+          "label": "pulpitis",
+          "support": 108,
+          "f1": 0.9375,
+          "auc": 0.9987646477481293
+        },
+        {
+          "label": "third_molar",
+          "support": 102,
+          "f1": 0.9803921568627451,
+          "auc": 0.9995408289898238
+        },
+        {
+          "label": "dentin_sensitivity",
+          "support": 95,
+          "f1": 0.9479166666666666,
+          "auc": 0.9965509236228568
+        },
+        {
+          "label": "tooth_erosion",
+          "support": 100,
+          "f1": 0.9696969696969697,
+          "auc": 0.9993426042983565
+        },
+        {
+          "label": "cleft_palate",
+          "support": 116,
+          "f1": 0.9694323144104804,
+          "auc": 0.9985687233011846
+        }
+      ],
+      "history": {
+        "config": {
+          "model": "hagru",
+          "label_embedding_init": false,
+          "emb_dim": 100,
+          "hidden": 64,
+          "dropout": 0.3,
+          "lr": 0.002,
+          "batch_size": 32,
+          "max_epochs": 10,
+          "patience": 2,
+          "seed": 0,
+          "threads": 2
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "train_loss": 0.268103253924505,
+            "micro_f1": 0.3151969981238274,
+            "micro_auc": 0.9029422718808193
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.11259753002816167,
+            "micro_f1": 0.8480938416422288,
+            "micro_auc": 0.9821142617127846
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.0635615823506201,
+            "micro_f1": 0.8858909499718943,
+            "micro_auc": 0.9915352809927188
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.05181849682393414,
+            "micro_f1": 0.8795454545454545,
+            "micro_auc": 0.992766030800308
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.04528148787415,
+            "micro_f1": 0.8898927159796725,
+            "micro_auc": 0.9927650596413026
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.03952519640854562,
+            "micro_f1": 0.8944723618090452,
+            "micro_auc": 0.9932234466918682
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.03393134650486463,
+            "micro_f1": 0.8959025470653378,
+            "micro_auc": 0.9942783196035729
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.030400792608581525,
+            "micro_f1": 0.9069239500567536,
+            "micro_auc": 0.9941444938926238
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.026558259131255584,
+            "micro_f1": 0.9034059184812954,
+            "micro_auc": 0.9940935566027886
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.025264647391810148,
+            "micro_f1": 0.9026047565118913,
+            "micro_auc": 0.9940180489901161
+          }
+        ],
+        "best_val_micro_f1": 0.9069239500567536,
+        "best_val_micro_auc": 0.9941444938926238,
+        "seconds": 302.7
+      }
+    },
+    "han_s0": {
+      "model": "han",
+      "label_embedding_init": false,
+      "seed": 0,
+      "test": {
+        "n_docs": 1682,
+        "micro_f1": 0.921330925973691,
+        "threshold": 0.5,
+        "macro_f1": 0.9256770261042166,
+        "micro_auc": 0.9965245039636976,
+        "macro_auc": 0.9957353095618362,
+        "n_labels_macro_auc": 16,
+        "p_at_1": 0.9560047562425684,
+        "p_at_3": 0.38228299643281805
+      },
+      "test_per_label": [
+        {
+          "label": "periodontitis",
+          "support": 160,
+          "f1": 0.9009584664536742,
+          "auc": 0.9922757884362681
+        },
+        {
+          "label": "gingivitis",
+          "support": 112,
+          "f1": 0.9272727272727272,
+          "auc": 0.9985100090991811
+        },
+        {
+          "label": "dental_caries",
+          "support": 145,
+          "f1": 0.8825622775800712,
+          "auc": 0.988777959751419
+        },
+        {
+          "label": "dental_implants",
+          "support": 180,
+          "f1": 0.8781869688385269,
+          "auc": 0.9907308773487202
+        },
+        {
+          "label": "peri_implantitis",
+          "support": 117,
+          "f1": 0.9539748953974896,
+          "auc": 0.9992299500286721
+        },
+        {
+          "label": "malocclusion",
+          "support": 134,
+          "f1": 0.9,
+          "auc": 0.9882419298854564
+        },
+        {
+          "label": "orthodontic_appliances",
+          "support": 119,
+          "f1": 0.8110236220472441,
+          "auc": 0.9888439060845067
+        },
+        {
+          "label": "mouth_neoplasms",
+          "support": 132,
+          "f1": 0.937007874015748,
+          "auc": 0.9985581622678397
+        },
+        {
+          "label": "oral_lichen_planus",
+          "support": 111,
+          "f1": 0.9769585253456221,
+          "auc": 0.9998509011876294
+        },
+        {
+          "label": "tmj_disorders",
+          "support": 115,
+          "f1": 0.9734513274336283,
+          "auc": 0.999728087455953
+        },
+        {
+          "label": "root_canal_therapy",
+          "support": 112,
+          "f1": 0.8532110091743119,
+          "auc": 0.9930277525022748
+        },
+        {
+          "label": "pulpitis",
+          "support": 108,
+          "f1": 0.9389671361502347,
+          "auc": 0.9963939479504917
+        },
+        {
+          "label": "third_molar",
+          "support": 102,
+          "f1": 0.9853658536585366,
+          "auc": 0.9999751799453959
+        },
+        {
+          "label": "dentin_sensitivity",
+          "support": 95,
+          "f1": 0.9587628865979382,
+          "auc": 0.9993367160813186
+        },
+        {
+          "label": "tooth_erosion",
+          "support": 100,
+          "f1": 0.9547738693467337,
+          "auc": 0.9989443742098609
+        },
+        {
+          "label": "cleft_palate",
+          "support": 116,
+          "f1": 0.9783549783549783,
+          "auc": 0.9993394107543929
+        }
+      ],
+      "history": {
+        "config": {
+          "model": "han",
+          "label_embedding_init": false,
+          "emb_dim": 100,
+          "hidden": 64,
+          "dropout": 0.3,
+          "lr": 0.002,
+          "batch_size": 32,
+          "max_epochs": 10,
+          "patience": 2,
+          "seed": 0,
+          "threads": 2
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "train_loss": 0.2789919295692333,
+            "micro_f1": 0.0,
+            "micro_auc": 0.5694423362201034
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.20008440563306618,
+            "micro_f1": 0.8012461059190031,
+            "micro_auc": 0.9673705141558565
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.08431769840528945,
+            "micro_f1": 0.8673835125448028,
+            "micro_auc": 0.987099220887688
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.06248574948052304,
+            "micro_f1": 0.880187025131502,
+            "micro_auc": 0.9911916849365954
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.05207276489732803,
+            "micro_f1": 0.8852459016393442,
+            "micro_auc": 0.9940632078838688
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.04591192399879512,
+            "micro_f1": 0.8906882591093117,
+            "micro_auc": 0.9944817774152118
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.04046134218879442,
+            "micro_f1": 0.8947068867387592,
+            "micro_auc": 0.9946351234221701
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.03559471207716315,
+            "micro_f1": 0.9020289855072464,
+            "micro_auc": 0.9955845284658844
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.03180790852862075,
+            "micro_f1": 0.9054895302773062,
+            "micro_auc": 0.9960572886697306
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.02833460217109491,
+            "micro_f1": 0.9082621082621083,
+            "micro_auc": 0.9955132453948855
+          }
+        ],
+        "best_val_micro_f1": 0.9082621082621083,
+        "best_val_micro_auc": 0.9955132453948855,
+        "seconds": 297.7
+      }
+    }
+  }
+}

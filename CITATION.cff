@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it. Please also cite the paper whose method it re-implements."
+title: "labelwise: hierarchical label-wise attention networks with faithfulness evaluation of label-wise explanations"
+version: 1.0.0
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/Decadentry/labelwise"
+authors:
+  - family-names: "Boustani Hezarani"
+    given-names: "Hossein"
+    orcid: "https://orcid.org/0009-0007-8481-0498"
+    affiliation: "Decadentry"
+keywords:
+  - explainable AI
+  - automated clinical coding
+  - label-wise attention
+  - multi-label classification
+  - faithfulness
+  - ERASER
+  - dental informatics
+references:
+  - type: article
+    title: "Explainable automated coding of clinical notes using hierarchical label-wise attention networks and label embedding initialisation"
+    authors:
+      - family-names: "Dong"
+        given-names: "Hang"
+      - family-names: "Suárez-Paniagua"
+        given-names: "Víctor"
+      - family-names: "Whiteley"
+        given-names: "William"
+      - family-names: "Wu"
+        given-names: "Honghan"
+    journal: "Journal of Biomedical Informatics"
+    volume: 116
+    start: 103728
+    year: 2021
+    doi: "10.1016/j.jbi.2021.103728"
+  - type: conference-paper
+    title: "ERASER: A Benchmark to Evaluate Rationalized NLP Models"
+    authors:
+      - family-names: "DeYoung"
+        given-names: "Jay"
+      - name: "et al."
+    year: 2020
+    doi: "10.18653/v1/2020.acl-main.408"

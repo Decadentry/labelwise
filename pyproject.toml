@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labelwise"
+version = "1.0.0"
+description = "Hierarchical label-wise attention networks (HLAN) for explainable multi-label text coding, with label-embedding initialisation and ERASER faithfulness evaluation"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Hossein Boustani Hezarani" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "torch>=2.1", "scikit-learn>=1.2"]
+keywords = ["explainable-ai", "clinical-coding", "attention", "multi-label", "faithfulness", "dental"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+figures = ["matplotlib>=3.6"]
+
+[project.scripts]
+labelwise = "labelwise.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Decadentry/labelwise"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 132
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
