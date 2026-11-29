@@ -1,7 +1,7 @@
 # labelwise
 
 [![tests](https://github.com/Decadentry/labelwise/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/labelwise/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.PENDING.svg)](https://doi.org/10.5281/zenodo.PENDING)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24662933.svg)](https://doi.org/10.5281/zenodo.24662933)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
 
@@ -187,7 +187,12 @@ tasks. Not for coding real health records, billing or clinical decisions.
 
 ## How to cite
 
-Please cite the software (see `CITATION.cff`; DOI on Zenodo) **and** the paper it implements:
+Please cite the software **and** the paper it implements:
+
+Boustani Hezarani H. labelwise: hierarchical label-wise attention networks with faithfulness evaluation of
+label-wise explanations (v1.0.0). Zenodo. doi:10.5281/zenodo.24662933 (all versions; v1.0.0:
+10.5281/zenodo.24662934)
+
 
 Dong H, Suárez-Paniagua V, Whiteley W, Wu H. Explainable automated coding of clinical notes using hierarchical
 label-wise attention networks and label embedding initialisation. *J Biomed Inform.* 2021;116:103728.

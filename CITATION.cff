@@ -5,6 +5,14 @@ version: 1.0.0
 date-released: 2026-11-29
 license: MIT
 repository-code: "https://github.com/Decadentry/labelwise"
+doi: "10.5281/zenodo.24662933"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24662933"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24662934"
+    description: "Version 1.0.0"
 authors:
   - family-names: "Boustani Hezarani"
     given-names: "Hossein"
